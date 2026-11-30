@@ -1,0 +1,16 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html, body { background: #05070d; color: #e6ecf5; overflow-x: hidden; }
+body { font-family: "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid #38e1ff; outline-offset: 3px; border-radius: 4px; }
+.stop { min-height: 100svh; display: flex; align-items: center; padding: 0 clamp(20px, 6vw, 96px); pointer-events: none; position: relative; }
+.stage { display: none; }
+.copy { max-width: 34rem; pointer-events: auto; }
+.pill { display: inline-block; border: 1px solid rgba(56,225,255,.35); padding: .55rem 1rem; border-radius: 999px; font-family: "Space Mono", monospace; font-size: .8rem; transition: background .2s, border-color .2s; }
+.pill:hover { background: rgba(56,225,255,.12); border-color: #38e1ff; }
+@media (max-width: 900px) {
+  .stop { flex-direction: column; align-items: stretch; justify-content: flex-start; padding-bottom: 3rem; }
+  .stage { display: block; height: 60svh; }
+  .stop[data-stop="0"] .stage { height: 40svh; }
+  .copy { max-width: none; background: rgba(5,7,13,.9); border: 1px solid rgba(125,138,163,.2); border-radius: 12px; padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
