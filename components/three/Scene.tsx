@@ -13,6 +13,9 @@ import Experience from "./scenes/Experience";
 import Education from "./scenes/Education";
 import SkillRings from "./scenes/SkillRings";
 import ProjectCloud from "./scenes/ProjectCloud";
+import ResearchGrid from "./scenes/ResearchGrid";
+import PostsDeck from "./scenes/PostsDeck";
+import ContactLoop from "./scenes/ContactLoop";
 export default function Scene({ onReady }: { onReady: () => void }) {
   const [q, setQ] = useState(1);
   const [dpr, setDpr] = useState(1.25);
@@ -40,6 +43,9 @@ export default function Scene({ onReady }: { onReady: () => void }) {
       <Anchor index={3}><Education /></Anchor>
       <Anchor index={4}><SkillRings /></Anchor>
       <ProjectCloud />
+      <Anchor index={8}><ResearchGrid /></Anchor>
+      <Anchor index={9}><PostsDeck /></Anchor>
+      <Anchor index={10}><ContactLoop /></Anchor>
       <Effects lite={mobile || q === 0} />
     </Canvas>
   );
