@@ -56,12 +56,13 @@ export const projects: Project[] = [
   },
 ];
 
-export const skills = [
-  { group: "Languages", items: [["Python", "daily"], ["Java", "familiar"], ["SQL", "daily"], ["JavaScript", "daily"]] },
-  { group: "AI / ML", items: [["PyTorch", "daily"], ["Face recognition", "daily"], ["LLM APIs (Groq, Gemini, Ollama)", "daily"], ["Prompt engineering", "daily"], ["RAG", "familiar"]] },
-  { group: "Web", items: [["React", "daily"], ["FastAPI", "daily"], ["Flask", "familiar"], ["Django", "familiar"], ["Node/Express", "familiar"], ["MongoDB", "daily"], ["Socket.IO", "familiar"]] },
-  { group: "Tools", items: [["Git / GitHub", "daily"], ["Vercel", "daily"], ["Render", "familiar"]] },
-] as const;
+export type Skill = { n: string; l: "daily" | "familiar"; logo?: string };
+export const skills: { group: string; items: Skill[] }[] = [
+  { group: "Languages", items: [{ n: "Python", l: "daily", logo: "python" }, { n: "Java", l: "familiar", logo: "java" }, { n: "SQL", l: "daily" }, { n: "JavaScript", l: "daily", logo: "javascript" }] },
+  { group: "AI / ML", items: [{ n: "PyTorch", l: "daily", logo: "pytorch" }, { n: "Face recognition", l: "daily" }, { n: "LLM APIs (Groq, Gemini, Ollama)", l: "daily", logo: "gemini" }, { n: "Prompt engineering", l: "daily" }, { n: "RAG", l: "familiar" }] },
+  { group: "Web", items: [{ n: "React", l: "daily", logo: "react" }, { n: "FastAPI", l: "daily", logo: "fastapi" }, { n: "Flask", l: "familiar", logo: "flask" }, { n: "Django", l: "familiar", logo: "django" }, { n: "Node / Express", l: "familiar", logo: "nodejs" }, { n: "MongoDB", l: "daily", logo: "mongodb" }, { n: "Socket.IO", l: "familiar", logo: "socketio" }] },
+  { group: "Tools", items: [{ n: "Git / GitHub", l: "daily", logo: "git" }, { n: "Vercel", l: "daily", logo: "vercel" }, { n: "Render", l: "familiar", logo: "render" }] },
+];
 
 export const papers = [
   { title: "A Scalable Framework for Tokenizing Verified Solar Carbon Credits as NFTs via Chainlink Oracles", venue: "IET Blockchain", status: "Submitted, under review", date: "24 May 2026", id: "BLC-2026-05-0131", coauthors: ["Kaushal Waray", "Aniket Pitre", "Janhavi Lindait", "Poonam Fegade", "Vandana Bagal"] },

@@ -2,14 +2,33 @@
   "name": "yash-portfolio",
   "version": "0.1.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "npx serve out" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "logos": "node scripts/gen-logos.mjs"
+  },
   "dependencies": {
-    "next": "^14.2.0", "react": "^18.3.1", "react-dom": "^18.3.1",
-    "three": "^0.169.0", "@react-three/fiber": "^8.17.10", "@react-three/drei": "^9.114.0",
-    "@react-three/postprocessing": "^2.16.3", "postprocessing": "^6.36.0", "lenis": "^1.1.13"
+    "@react-three/drei": "^9.114.0",
+    "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.16.3",
+    "lenis": "^1.1.13",
+    "next": "^14.2.0",
+    "postprocessing": "^6.36.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
   },
   "devDependencies": {
-    "typescript": "^5.5.0", "@types/node": "^20", "@types/react": "^18", "@types/react-dom": "^18",
-    "@types/three": "^0.169.0", "tailwindcss": "^3.4.0", "postcss": "^8", "autoprefixer": "^10"
+    "@iconify-json/logos": "^1.2.21",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@types/three": "^0.169.0",
+    "autoprefixer": "^10",
+    "postcss": "^8",
+    "simple-icons": "^16.39.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.5.0"
   }
 }

@@ -11,6 +11,8 @@ import NeuralCore from "./scenes/NeuralCore";
 import EmbeddingCloud from "./scenes/EmbeddingCloud";
 import Experience from "./scenes/Experience";
 import Education from "./scenes/Education";
+import SkillRings from "./scenes/SkillRings";
+import ProjectCloud from "./scenes/ProjectCloud";
 export default function Scene({ onReady }: { onReady: () => void }) {
   const [q, setQ] = useState(1);
   const [dpr, setDpr] = useState(1.25);
@@ -36,6 +38,8 @@ export default function Scene({ onReady }: { onReady: () => void }) {
       <Anchor index={1}><EmbeddingCloud /></Anchor>
       <Anchor index={2}><Experience /></Anchor>
       <Anchor index={3}><Education /></Anchor>
+      <Anchor index={4}><SkillRings /></Anchor>
+      <ProjectCloud />
       <Effects lite={mobile || q === 0} />
     </Canvas>
   );
