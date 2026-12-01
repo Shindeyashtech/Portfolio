@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "logos": "node scripts/gen-logos.mjs"
+    "logos": "node scripts/gen-logos.mjs",
+    "content": "node scripts/generate-data.mjs",
+    "admin": "node scripts/admin.mjs",
+    "prebuild": "node scripts/generate-data.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.0",

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Portfolio admin</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0f18;color:#e6ecf5;margin:0;display:flex;min-height:100vh}
+nav{width:250px;background:#070a12;padding:16px;border-right:1px solid #1f2a3d}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cbd5e1;padding:8px;cursor:pointer;border-radius:6px;font:inherit}
+nav button.on,nav button:hover{background:#15203a;color:#38e1ff}
+main{flex:1;padding:24px;max-width:860px}
+.card{border:1px solid #1f2a3d;border-radius:10px;padding:16px;margin-bottom:16px;background:#0e1424}
+label{display:block;font-size:13px;color:#94a3b8;margin:10px 0 4px}
+input,textarea,select{width:100%;box-sizing:border-box;background:#070a12;border:1px solid #2a3a57;color:#e6ecf5;border-radius:6px;padding:8px;font:inherit}
+input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+.row{display:flex;gap:8px;margin-top:12px;align-items:center}
+.act{background:#38e1ff;color:#05070d;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600}
+.del{background:none;border:1px solid #f87171;color:#f87171;border-radius:6px;padding:8px 14px;cursor:pointer}
+small{color:#64748b}
+#status{position:fixed;bottom:16px;right:16px;color:#3ddc84;font-size:14px}
+</style></head>
+<body>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="status"></div>
+<script src="app.js"></script>
+</body></html>
