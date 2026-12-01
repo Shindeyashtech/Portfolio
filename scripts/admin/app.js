@@ -14,7 +14,7 @@ const SCHEMA = {
   posts: { kind: "list", label: "LinkedIn posts", fields: [["id", "text", "number from the embed URL"], ["urn", "select", "", ["ugcPost", "share"]], ["title", "text", "shown on the card"]] },
 };
 const ORDER = Object.keys(SCHEMA);
-let content = null, cur = "profile";
+let content = null, cur = "profile", busy = false;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function fieldHtml([k, t, hint, opts], v) {
@@ -39,12 +39,20 @@ function readCard(card, fields) {
   }
   return o;
 }
+function setStatus(text, color = "#3ddc84") {
+  const el = document.getElementById("status");
+  el.style.color = color;
+  el.textContent = text;
+}
 function nav() {
   const items = ORDER.map((k) => {
     const v = content[k];
     return `<button class="${k === cur ? "on" : ""}" data-k="${k}">${SCHEMA[k].label} <small>${Array.isArray(v) ? v.length : ""}</small></button>`;
   }).join("");
-  document.getElementById("nav").innerHTML = `<h3>Sections (${ORDER.length})</h3>${items}<p><small>Projects are tied to 3 scroll stops. A 4th project needs a small code change.</small></p>`;
+  document.getElementById("nav").innerHTML = `<h3>Sections (${ORDER.length})</h3>${items}
+    <button class="act" data-publish style="width:100%;margin-top:16px">publish to live site</button>
+    <p><small>Each save pushes to the test branch (preview). Publish sends test to the live site.</small></p>
+    <p><small>Projects are tied to 3 scroll stops. A 4th project needs a small code change.</small></p>`;
 }
 function render() {
   nav();
@@ -58,21 +66,45 @@ function render() {
     items.map((it, i) => cardHtml(s.fields, it, `<button class="act" data-save="${i}">save</button><button class="del" data-del="${i}">delete</button>`, `data-i="${i}"`)).join("") +
     `<h3>add new</h3>` + cardHtml(s.fields, {}, `<button class="act" data-save="new">add</button>`, `data-i="new"`);
 }
-async function persist() {
-  const r = await fetch("/api/content", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(content) });
-  const j = await r.json();
-  if (!j.ok) { alert(j.error); return; }
-  render();
-  document.getElementById("status").textContent = "saved. site data updated";
-  setTimeout(() => (document.getElementById("status").textContent = ""), 2500);
+async function call(url, body, label) {
+  if (busy) return false;
+  busy = true;
+  setStatus(`${label}… this takes about a minute`, "#94a3b8");
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json();
+    if (j.ok) { setStatus(j.message); setTimeout(() => setStatus(""), 8000); return true; }
+    setStatus(j.error, "#f87171");
+    return false;
+  } catch (e) {
+    setStatus("Could not reach the admin. Is npm run admin still running?", "#f87171");
+    return false;
+  } finally {
+    busy = false;
+  }
 }
-document.getElementById("nav").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-k]"); if (!b) return;
-  cur = b.dataset.k; render();
+async function persist() {
+  await call("/api/save", content, "saving and pushing to test");
+  render();
+}
+document.getElementById("nav").addEventListener("click", async (e) => {
+  if (e.target.closest("[data-publish]")) {
+    if (!confirm("This publishes the test branch to your live site. Continue?")) return;
+    await call("/api/publish", null, "publishing to live");
+    return;
+  }
+  const b = e.target.closest("[data-k]");
+  if (!b) return;
+  cur = b.dataset.k;
+  render();
 });
 document.getElementById("main").addEventListener("click", (e) => {
   const del = e.target.closest("[data-del]"), save = e.target.closest("[data-save]");
-  if (del) { if (!confirm("Delete this item?")) return; content[cur].splice(Number(del.dataset.del), 1); return persist(); }
+  if (del) {
+    if (!confirm("Delete this item?")) return;
+    content[cur].splice(Number(del.dataset.del), 1);
+    return persist();
+  }
   if (save) {
     const s = SCHEMA[cur], val = readCard(save.closest(".card"), s.fields);
     if (s.kind === "object") content[cur] = val;
