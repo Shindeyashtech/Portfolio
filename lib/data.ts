@@ -9,7 +9,8 @@ export const profile = {
   "roles": [
     "Frontend Developer",
     "Full-Stack Developer",
-    "AI/ML Developer"
+    "AI/ML Developer",
+    "AI-Native Builder |"
   ],
   "location": "Nashik, Maharashtra, India",
   "tagline": "AI-Native Builder | Exploring LLMs, Machine Learning & Neural Networks | Turning Ideas into Real-World Products with AI, Automation & Code",
