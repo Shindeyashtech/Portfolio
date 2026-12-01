@@ -17,6 +17,7 @@ const LISTS = ["about", "education", "experience", "projects", "skills", "papers
 const LABELS = { profile: "profile", about: "about", education: "education", experience: "experience", projects: "projects", skills: "skills", papers: "research", certifications: "certifications", posts: "posts" };
 let busy = false;
 
+const remoteHas = (b) => { try { return git("branch", "-r", "--list", `origin/${b}`) !== ""; } catch { return false; } };
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const errText = (e) => `${e.stdout || ""}${e.stderr || ""}`.trim().split("\n").slice(-8).join("\n") || e.message;
 
@@ -54,8 +55,9 @@ function saveDraft(data) {
   if (buildErr) return { ok: false, error: "Build failed, so nothing was pushed.\n" + buildErr };
   git("add", "--", ...CONTENT_FILES);
   git("commit", "-m", msg);
-  git("pull", "--rebase", "origin", DRAFT);
-  git("push", "origin", DRAFT);
+  git("fetch", "origin");
+  if (remoteHas(DRAFT)) git("pull", "--rebase", "origin", DRAFT);
+  git("push", "-u", "origin", DRAFT);
   return { ok: true, message: `Saved and pushed to ${DRAFT}. The preview updates in about a minute.` };
 }
 
@@ -63,6 +65,8 @@ function publish() {
   const branch = git("rev-parse", "--abbrev-ref", "HEAD");
   if (git("status", "--porcelain", "--untracked-files=no")) return { ok: false, error: "You have uncommitted changes. Save first, then publish." };
   git("fetch", "origin");
+  if (!remoteHas(DRAFT)) return { ok: false, error: `Your "${DRAFT}" branch is not on GitHub yet. Click save once first (it creates the branch), or run: git push -u origin ${DRAFT}` };
+  if (!remoteHas(LIVE)) return { ok: false, error: `Your "${LIVE}" branch is not on GitHub. Check the repository on GitHub.` };
   if (git("rev-list", "--count", `origin/${DRAFT}..${DRAFT}`) !== "0") return { ok: false, error: "Your draft has commits that are not pushed yet. Save first, then publish." };
   git("checkout", LIVE);
   try {
