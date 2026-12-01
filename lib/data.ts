@@ -12,12 +12,12 @@ export const profile = {
     "AI/ML Developer"
   ],
   "location": "Nashik, Maharashtra, India",
-  "tagline": "I build web apps with AI inside them: LLM pipelines, face recognition, and the React and FastAPI around them.",
+  "tagline": "AI-Native Builder | Exploring LLMs, Machine Learning & Neural Networks | Turning Ideas into Real-World Products with AI, Automation & Code",
   "email": "yashshinde.tech@gmail.com",
   "github": "https://github.com/Shindeyashtech",
   "linkedin": "https://www.linkedin.com/in/yashshinde-tech",
   "resume": "/resume.pdf",
-  "openToWork": false
+  "openToWork": true
 };
 export const about: string[] = [
   "I'm an MCA graduate from K.K. Wagh Institute (Nashik) who builds full-stack apps and adds AI features to them.",
